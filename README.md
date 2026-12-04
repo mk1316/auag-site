@@ -1,106 +1,82 @@
 # AUAG Site
 
-A modern, responsive website built with React, TypeScript, and Vite, featuring animated backgrounds and dynamic company logo displays.
+Public marketing site for the **Andrews University Action Group** (AUAG) —
+[auactiongroup.com](https://auactiongroup.com). Vite + React 19 + TypeScript +
+Tailwind v4, routed with react-router-dom v7.
 
-## 🏗️ Project Structure
+## Develop
 
-```
-src/
-├── components/           # React components
-│   ├── FlowingLines.tsx     # Animated background lines
-│   ├── MainText.tsx         # "Join the AUAG" text section
-│   ├── CompanyLogo.tsx      # Individual company logo with animation
-│   └── UniversitiesSection.tsx # Companies section
-├── hooks/               # Custom React hooks
-│   └── useCompanyAnimation.ts # Company animation logic
-├── types/               # TypeScript type definitions
-│   └── companies.ts         # Company and component interfaces
-├── data/                # Data files
-│   └── companies.ts         # Company data and sequences
-├── styles/              # Component-specific CSS files
-│   ├── FlowingLines.css     # Background animation styles
-│   ├── MainText.css         # Main text section styles
-│   ├── CompanyLogo.css      # Logo component styles
-│   └── UniversitiesSection.css # Companies section styles
-├── App.tsx              # Main application component
-├── main.tsx             # Application entry point
-└── index.css            # Global styles
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run dev:api    # optional: admin write API on :8787 (Vite proxies /api here)
+npm run lint
+npm run build      # tsc -b && vite build
+npm run preview
 ```
 
-## 🚀 Features
+Reading content never needs the API — posts are compiled in at build time. You
+only need `dev:api` when working on `/admin`.
 
-- **Animated Background**: Flowing, wavy lines with smooth animations
-- **Responsive Design**: Adapts to different screen sizes
-- **Dynamic Company Logos**: Animated company names that cycle through lists
-- **Modern UI**: Clean, professional design with black, red, and white theme
-- **TypeScript**: Full type safety and better development experience
-- **Component-Based**: Modular, reusable React components
+## Pages
 
-## 🛠️ Technology Stack
+- `/` — hero, four pillars, company marquee, alumni/student paths, story teaser,
+  events (Legacy: An AUAG Alumni Series), footer
+- `/network` — the alumni-company wall, grouped by industry, with canonical stats
+- `/story` — the chapter-by-chapter AUAG timeline and officer outcomes
+- `/blog/:slug` — a single post
+- `/admin` — password-protected editor (not linked from the site)
+- anything else — branded 404
 
-- **React 19** - Modern React with latest features
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Fast build tool and development server
-- **CSS3** - Modern styling with animations and responsive design
+## Content
 
-## 📱 Responsive Breakpoints
+Posts are markdown files in the repo. No CMS server, no database.
 
-- **Large screens (1200px+)**: Shows all 5 company logos
-- **Medium screens (900px-1200px)**: Shows 4 company logos
-- **Small screens (600px-900px)**: Shows 3 company logos
-- **Mobile screens (400px-600px)**: Shows 2 company logos
-- **Very small screens (<400px)**: Shows 1 company logo
+- **Published**: `src/content/posts/<slug>.md`
+- **Drafts**: `src/content/drafts/<slug>.md` (never bundled — the public build
+  only globs `posts/`)
 
-## 🎨 Design Features
+Frontmatter: `title`, `slug`, `date` (YYYY-MM-DD), `location`, `excerpt`,
+`cover`. The body is markdown, rendered with `react-markdown`.
 
-- **Theme Colors**: Black (#000000), Red (#ff0000), White (#ffffff)
-- **Typography**: Arial font family with proper hierarchy
-- **Animations**: Smooth zoom effects and flowing background lines
-- **Glow Effects**: Subtle shadows and luminous text effects
+Officers edit at `/admin`, which commits to git through a Vercel function in
+`api/`. Each save is one atomic commit (post + cover image together), which
+triggers a Vercel rebuild — the site updates about a minute after publishing.
 
-## 🚀 Getting Started
+### Admin setup
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Copy `.env.example` to `.env` and fill in:
 
-2. **Start development server**:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run hash-password "the shared password"   # -> ADMIN_PASSWORD_HASH
+node -e "console.log(crypto.randomUUID()+crypto.randomUUID())"  # -> SESSION_SECRET
+```
 
-3. **Build for production**:
-   ```bash
-   npm run build
-   ```
+`GITHUB_TOKEN` is a fine-grained token with **Contents: Read and write** on this
+repository — that is what lets officers publish without a GitHub account of
+their own. Set the same variables in Vercel's environment settings.
 
-4. **Preview production build**:
-   ```bash
-   npm run preview
-   ```
+## Where things live
 
-## 🔧 Development Guidelines
+- **Design system**: tokens in `src/index.css` (`@theme`), shared primitives in
+  `src/styles/primitives.css`, per-component CSS in `src/styles/`. Full brand
+  contract: `CLAUDE.md` / `AGENTS.md` (kept identical after the title line).
+- **Content data**: `src/data/` — `links.ts` (all external URLs, including the
+  signup forms), `stats.ts` (canonical network numbers), `companies.ts` (logo
+  wall), `about.ts` (team/timeline).
+- **Posts**: `src/content/posts/` + `src/content/drafts/`; read layer in
+  `src/api/posts.ts`, frontmatter parser in `src/utils/frontmatter.ts`.
+- **Admin**: `src/pages/Admin.tsx`, `src/components/MarkdownEditor.tsx`; server
+  side in `api/` (routes) and `server/` (auth, GitHub, http helpers).
+- **Officer photos**: drop `first-last.jpg` files into `public/team/` and set
+  `photo` on the person in `src/data/about.ts`.
+- **Post covers**: written to `public/posts/<slug>/` by the admin upload flow.
 
-- **Component Structure**: Each component has its own file and CSS
-- **Type Safety**: All props and data are properly typed
-- **Custom Hooks**: Animation logic is separated into reusable hooks
-- **Data Management**: Company data is centralized and easily maintainable
-- **Responsive Design**: Mobile-first approach with proper breakpoints
+## Deploy
 
-## 📁 File Organization
+Built for a static host, with a small serverless API for content editing.
+`vercel.json` carries the SPA rewrite (all routes → `index.html`, with `/api`
+excluded) so deep links like `/story` survive a refresh on Vercel. On any
+other host, configure the equivalent single-page-app fallback and move `api/`
+to that host's serverless runtime.
 
-- **Components**: Reusable UI components with clear responsibilities
-- **Hooks**: Custom React hooks for business logic
-- **Types**: TypeScript interfaces and type definitions
-- **Data**: Static data and utility functions
-- **Styles**: Component-specific CSS files for better maintainability
-
-## 🎯 Future Enhancements
-
-- Add more interactive elements
-- Implement company logo images
-- Add contact forms or additional sections
-- Enhance animations with Framer Motion
-- Add dark/light theme toggle
-- Implement internationalization (i18n)

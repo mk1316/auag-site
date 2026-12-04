@@ -1,0 +1,93 @@
+{
+  "sourceDir": "../AUAG Photos",
+  "photos": [
+    {
+      "src": "Copy of P1033585.JPG",
+      "slug": "hero-a",
+      "role": "hero",
+      "alt": "AUAG student officers gathered in a sunlit campus atrium"
+    },
+    {
+      "src": "Copy of P1033461.JPG",
+      "slug": "hero-b",
+      "role": "hero",
+      "alt": "AUAG student officers standing together in a campus corridor"
+    },
+    {
+      "src": "Copy of P1033598.JPG",
+      "slug": "hero-c",
+      "role": "hero",
+      "alt": "AUAG student officers seated together against the campus windows"
+    },
+    {
+      "src": "Copy of P1033566.JPG",
+      "slug": "table-session",
+      "role": "section",
+      "alt": "Officers working through a plan around a standing table"
+    },
+    {
+      "src": "Copy of P1033560.JPG",
+      "slug": "alumni-huddle",
+      "role": "section",
+      "alt": "A working session around a laptop"
+    },
+    {
+      "src": "Copy of P1033530.JPG",
+      "slug": "officers-line",
+      "role": "section",
+      "alt": "The AUAG officer team standing together",
+      "crop": { "left": 0, "top": 0, "width": 0.86, "height": 1 }
+    },
+    {
+      "src": "team-studio-2026.png",
+      "slug": "team-studio",
+      "role": "section",
+      "alt": "The ten AUAG officers photographed together in the studio"
+    },
+    {
+      "src": "Copy of P1033602.JPG",
+      "slug": "kato-golooba-mutebi",
+      "role": "headshot",
+      "alt": "Kato Golooba-Mutebi"
+    },
+    {
+      "src": "Copy of P1033613.JPG",
+      "slug": "edward-cervantes",
+      "role": "headshot",
+      "alt": "Edward Cervantes"
+    },
+    {
+      "src": "Copy of P1033624.JPG",
+      "slug": "andrew-dombrowski",
+      "role": "headshot",
+      "alt": "Andrew Dombrowski"
+    },
+    {
+      "src": "Copy of P1033631.JPG",
+      "slug": "jaden-pailing",
+      "role": "headshot",
+      "alt": "Jaden Pailing"
+    },
+    {
+      "src": "Copy of P1033636.JPG",
+      "slug": "jenny-rothermel",
+      "role": "headshot",
+      "alt": "Jenny Rothermel"
+    },
+    {
+      "src": "denisse-mortera-chavira-source.jpg",
+      "slug": "denisse-mortera-chavira",
+      "role": "headshot",
+      "alt": "Denisse Mortera Chavira",
+      "crop": { "left": 0.06, "top": 0.22, "width": 0.94, "height": 0.78 },
+      "backdrop": 220
+    },
+    {
+      "src": "brooke-source.png",
+      "slug": "brooke",
+      "role": "headshot",
+      "alt": "Brooke",
+      "crop": { "left": 0.164, "top": 0.059, "width": 0.751, "height": 0.941 }
+    }
+  ]
+}
